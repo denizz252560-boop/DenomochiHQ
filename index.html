@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>DenoMochi Stats — Brawl Stars Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">D</span><span>DENO<span class="blue">MOCHI</span><small>STATS</small></span></a>
+    <nav><a class="active" href="#overview">Genel Bakış</a><a href="#brawlers">Savaşçılar</a><a href="#compare">Karşılaştır</a><a href="#battles">Savaş Geçmişi</a></nav>
+    <span class="live"><i></i> PLAYER ANALYTICS</span>
+  </header>
+  <main>
+    <section class="hero" id="overview">
+      <div class="eyebrow"><span></span> BRAWL STARS ANALYTICS PLATFORM</div>
+      <h1>Oyuncu profilini<br><span>keşfet.</span></h1>
+      <p class="intro">Kupaları, savaşçı ilerlemesini ve son maçlarını tek bir yerde analiz et.</p>
+      <form id="searchForm" class="search">
+        <span class="hash">#</span><input id="tagInput" autocomplete="off" spellcheck="false" placeholder="Oyuncu etiketini gir (örn. 2PP)" aria-label="Oyuncu etiketi">
+        <button id="searchButton" type="submit">Profili Bul <b>↗</b></button>
+      </form>
+      <p class="hint">Oyuncu etiketini oyun içi profilinden bulabilirsin. # işaretini yazman zorunlu değil.</p>
+      <div id="status" class="status" role="status">Bir oyuncu etiketi girerek başla.</div>
+    </section>
+
+    <section class="panel compare-panel" id="compare">
+      <div class="section-title"><div><div class="eyebrow">HEAD TO HEAD</div><h3>Oyuncu karşılaştır</h3></div><span class="count">2 PLAYER</span></div>
+      <p class="compare-intro">İki oyuncunun profil etiketini gir, istatistiklerini yan yana incele.</p>
+      <form id="compareForm" class="compare-form">
+        <label><span>1. OYUNCU</span><input id="compareTagA" placeholder="Oyuncu etiketi" autocomplete="off"></label>
+        <div class="versus">VS</div>
+        <label><span>2. OYUNCU</span><input id="compareTagB" placeholder="Oyuncu etiketi" autocomplete="off"></label>
+        <button id="compareButton" type="submit">Karşılaştır ↗</button>
+      </form>
+      <div id="compareStatus" class="status" role="status"></div>
+      <div id="compareResults" class="compare-results hidden"></div>
+    </section>
+
+    <section id="profile" class="profile hidden">
+      <div class="profile-head panel">
+        <div class="avatar">★</div>
+        <div class="player-info"><div class="eyebrow">PLAYER PROFILE</div><h2 id="playerName">Oyuncu</h2><div class="subline"><span id="playerTag">#TAG</span><span id="clubName">Kulüp yok</span></div></div>
+        <div class="rank-chip">BRAWL<br><b>PLAYER</b></div>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>TOPLAM KUPA</span><strong id="trophies">—</strong><small>Mevcut kupa</small></article>
+        <article class="stat-card"><span>EN YÜKSEK KUPA</span><strong id="highest">—</strong><small>Kişisel rekor</small></article>
+        <article class="stat-card"><span>3V3 GALİBİYET</span><strong id="wins3v3">—</strong><small>Toplam galibiyet</small></article>
+        <article class="stat-card"><span>SOLO GALİBİYET</span><strong id="soloWins">—</strong><small>Tekli hesaplaşma</small></article>
+        <article class="stat-card"><span>HESAP SEVİYESİ</span><strong id="expLevel">—</strong><small>Deneyim seviyesi</small></article>
+        <article class="stat-card"><span>İLK GÖRÜLME</span><strong class="small-value" id="firstSeen">Bilinmiyor</strong><small>Resmî API sağlamıyor</small></article>
+        <article class="stat-card"><span>KOLEKSİYON DEĞERİ</span><strong class="small-value" id="gemValue">Hesaplanmadı</strong><small>Resmî hesap değeri değildir</small></article>
+        <article class="stat-card"><span>TOPLAM SAVAŞÇI</span><strong id="brawlerTotal">—</strong><small>Profilden alınan sayı</small></article>
+      </div>
+      <section class="panel section-panel" id="brawlers">
+        <div class="section-title"><div><div class="eyebrow">COLLECTION</div><h3>Savaşçı koleksiyonu</h3></div><span id="brawlerCount" class="count">0 savaşçı</span></div>
+        <div class="progress-wrap"><div class="progress-label"><span>Güç seviyesi ortalaması</span><b id="avgPower">—</b></div><div class="progress"><i id="powerBar"></i></div></div>
+        <div class="brawler-tools">
+          <input id="brawlerSearch" type="search" placeholder="Savaşçı ara..." aria-label="Savaşçı ara">
+          <select id="brawlerSort" aria-label="Savaşçıları sırala"><option value="trophies">Kupaya göre</option><option value="name">İsme göre</option><option value="power">Güce göre</option></select>
+        </div>
+        <div id="brawlerList" class="brawler-list"></div>
+      </section>
+      <section class="panel section-panel">
+        <div class="section-title"><div><div class="eyebrow">ACCOUNT INSIGHTS</div><h3>Hesap hakkında</h3></div><span class="count">VERİ ŞEFFAFLIĞI</span></div>
+        <div class="insight-grid">
+          <div class="insight"><b>Hesap açılış tarihi</b><p>Resmî Brawl Stars API bu tarihi paylaşmaz. Harici takip geçmişi eklenirse yalnızca ilk gözlem tarihi gösterilebilir.</p></div>
+          <div class="insight"><b>Mücevher karşılığı</b><p>Resmî hesap fiyatı veya toplam harcama verisi yoktur. İleride yalnızca açıklanmış varsayımlarla tahmini koleksiyon maliyeti hesaplanabilir.</p></div>
+        </div>
+      </section>
+      <section class="panel section-panel" id="battles">
+        <div class="section-title"><div><div class="eyebrow">RECENT ACTIVITY</div><h3>Son savaşlar</h3></div><span class="count">BATTLE LOG</span></div>
+        <div id="battleList" class="battle-list"><p class="muted">Savaş geçmişi yükleniyor…</p></div>
+      </section>
+      <p class="footnote">İstatistikler Supercell'in herkese açık Brawl Stars API verilerinden alınır. Savaş geçmişi API'nin sunduğu son maçlarla sınırlıdır.</p>
+    </section>
+    <footer><span>© 2026 DenoMochi Stats</span><span>UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH SUPERCELL</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
